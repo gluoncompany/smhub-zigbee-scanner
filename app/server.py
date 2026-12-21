@@ -4,7 +4,10 @@ import json, os, re, subprocess, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import scanner
+import scanner  # noqa: E402
+import hubauth  # noqa: E402  sign-in with the hub's account
+
+hubauth.configure('zigbee-scanner', 'Zigbee Scanner')
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.environ.get("ZS_DATA", "/opt/zigbee-scanner/data")
@@ -117,6 +120,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if hubauth.guard(self):
+            return
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             with open(os.path.join(APP_DIR, "index.html"), "rb") as f:
@@ -133,6 +138,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(404, {"error": "not found"})
 
     def do_POST(self):
+        if hubauth.guard(self):
+            return
         if self.path.split("?")[0] != "/api/scan":
             return self.send(404, {"error": "not found"})
         try:
