@@ -3,17 +3,18 @@
 description="Zigbee Scanner service"
 
 supervisor="supervise-daemon"
+# runs as root: it stops and starts Zigbee2MQTT (rc-service) and opens its serial port (see the README)
 command="/usr/bin/python3"
 command_args="/opt/zigbee-scanner/server.py"
 pidfile="/var/run/zigbee-scanner.pid"
 output_log="/var/log/zigbee-scanner.log"
 error_log="/var/log/zigbee-scanner.log"
 
+export PYTHONDONTWRITEBYTECODE=1
 export ZS_PORT=8099
 export ZS_DATA=/opt/zigbee-scanner/data
 
 depend() {
-	need localmount net
+	need localmount
 	after api-ready
-	provide zigbee-scanner
 }

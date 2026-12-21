@@ -1,12 +1,24 @@
 {
-    "system": {
-        "iframe_port": {
-            "default": 8099,
-            "type": "integer"
-        },
-        "service": {
-            "default": true,
-            "type": "boolean"
-        }
+  "system": {
+    "iframe_port": {
+      "default": 8099,
+      "type": "integer"
+    },
+    "service": {
+      "default": true,
+      "type": "boolean"
+    },
+    "data_dir": {
+      "default": "/opt/zigbee-scanner/data",
+      "type": "path"
+    },
+    "icons": {
+      "icon": "icon.svg"
     }
+  },
+  "requires": {
+    "features": [
+      "silabs_radio"
+    ]
+  }
 }

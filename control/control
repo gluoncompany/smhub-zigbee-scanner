@@ -1,7 +1,7 @@
 Package: zigbee-scanner
-Version: 1.1.0-1
+Version: 1.2.0-1
 Architecture: all
-Maintainer: local
-Description: Zigbee channel scanner - detects nearby Zigbee networks, measures channel energy and recommends the best channel
-Priority: optional
+Maintainer: gluoncompany
+Homepage: https://github.com/gluoncompany/smhub-zigbee-scanner
+Description: Zigbee channel scanner: finds nearby Zigbee networks, measures the energy of every channel and recommends the best one
 Required-OS-Version: 1.0.0

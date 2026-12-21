@@ -1,14 +1,12 @@
 #!/bin/sh
+# after an install and after an update
 
 . /usr/lib/smhub/service-helpers.sh
 
-PKG_NAME="zigbee-scanner"
-SERVICE_NAME="zigbee-scanner"
-AUTOSTART_FILE="/opt/share/services/${SERVICE_NAME}.autostart"
-
 mkdir -p /opt/zigbee-scanner/data
-pkg_openrc_install "${PKG_NAME}" "${SERVICE_NAME}" "${AUTOSTART_FILE}"
-touch "${AUTOSTART_FILE}"
-rc-service "${SERVICE_NAME}" restart 2>/dev/null || rc-service "${SERVICE_NAME}" start 2>/dev/null || true
+# copies openrc to /etc/init.d/zigbee-scanner and starts it with the hub from now on
+pkg_openrc_install "zigbee-scanner" "zigbee-scanner"
+# runs again after an update if it ran before
+pkg_service_restart "zigbee-scanner"
 
 exit 0
